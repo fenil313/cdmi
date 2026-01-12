@@ -1,0 +1,501 @@
+/* src/cdmi.css - EXACT MATCH TO https://www.cdmi.in + FULL RESPONSIVE */
+
+/* ===== CSS VARIABLES - CDMI BRAND COLORS ===== */
+:root {
+  --cdmi-primary: #0066cc;
+  --cdmi-primary-dark: #0052a3;
+  --cdmi-secondary: #1a1a1a;
+  --cdmi-light: #f8f9fa;
+  --cdmi-white: #ffffff;
+  --cdmi-dark: #333333;
+  --cdmi-gray: #666666;
+  --cdmi-border: #e0e0e0;
+  --cdmi-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  --cdmi-shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== RESET & BASE ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+}
+
+/* ===== TOP INFO BAR ===== */
+.top-info-bar {
+  background: var(--cdmi-primary-dark);
+  color: var(--cdmi-white);
+  font-size: 14px;
+  position: relative;
+  z-index: 1000;
+  padding: 8px 0;
+}
+
+.top-info-bar .container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.top-info-bar .d-flex {
+  align-items: center;
+  justify-content: space-between;
+}
+
+.top-info-bar i {
+  color: var(--cdmi-white);
+  font-size: 14px;
+  margin-right: 4px;
+}
+
+.top-info-bar span {
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+}
+
+/* ===== CITY SELECTOR ===== */
+.city-selector {
+  position: relative;
+}
+
+.btn-city-selector {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--cdmi-white);
+  padding: 6px 15px;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  outline: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.btn-city-selector:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.city-name {
+  font-weight: 600;
+}
+
+.city-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 280px;
+  background: var(--cdmi-white);
+  border-radius: 8px;
+  box-shadow: var(--cdmi-shadow-lg);
+  margin-top: 8px;
+  z-index: 1100;
+  overflow: hidden;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.city-dropdown-header {
+  background: var(--cdmi-light);
+  padding: 15px 20px;
+  font-weight: 600;
+  color: var(--cdmi-dark);
+  border-bottom: 1px solid var(--cdmi-border);
+  display: flex;
+  align-items: center;
+}
+
+.city-dropdown-header i {
+  color: var(--cdmi-primary);
+  font-size: 16px;
+  margin-right: 8px;
+}
+
+.city-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.city-item {
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--cdmi-border);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.city-item:hover {
+  background: var(--cdmi-light);
+}
+
+.city-item.active {
+  background: var(--cdmi-primary);
+  color: var(--cdmi-white);
+}
+
+.city-item-name {
+  font-weight: 600;
+  color: var(--cdmi-dark);
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+
+.city-item-address {
+  font-size: 12px;
+  color: var(--cdmi-gray);
+}
+
+/* ===== SOCIAL ICONS ===== */
+.social-icons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.social-icons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--cdmi-white);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.social-icons a:hover {
+  background: var(--cdmi-primary);
+  transform: translateY(-2px);
+}
+
+/* ===== MAIN NAVBAR ===== */
+.main-navbar {
+  background: var(--cdmi-white) !important;
+  box-shadow: var(--cdmi-shadow);
+  padding: 0.75rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+.main-navbar .navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 24px;
+  color: var(--cdmi-primary) !important;
+}
+
+.main-navbar .navbar-brand img {
+  height: 50px;
+  width: auto;
+}
+
+/* ===== NAVIGATION LINKS ===== */
+.main-navbar .navbar-nav {
+  align-items: center;
+}
+
+.main-navbar .nav-link {
+  color: var(--cdmi-dark) !important;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 10px 20px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.main-navbar .nav-link:hover,
+.main-navbar .nav-link.active {
+  color: var(--cdmi-primary) !important;
+}
+
+.main-navbar .nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 20px;
+  right: 20px;
+  height: 3px;
+  background: var(--cdmi-primary);
+  border-radius: 3px 3px 0 0;
+}
+
+/* ===== DROPDOWN STYLES ===== */
+.main-navbar .dropdown-toggle::after {
+  display: inline-block;
+  margin-left: 0.5em;
+  vertical-align: 0.255em;
+  content: "";
+  border-top: 0.3em solid;
+  border-right: 0.3em solid transparent;
+  border-bottom: 0;
+  border-left: 0.3em solid transparent;
+}
+
+/* ===== MEGA MENU (COURSES) ===== */
+.cdmi-mega-menu .dropdown-menu {
+  width: 900px !important;
+  max-width: 90vw !important;
+  border: none !important;
+  border-radius: 12px !important;
+  box-shadow: var(--cdmi-shadow-lg) !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  margin-top: 10px !important;
+  padding: 30px;
+}
+
+.courses-mega-menu {
+  background: var(--cdmi-white);
+}
+
+.category-title {
+  color: var(--cdmi-primary);
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--cdmi-border);
+  display: flex;
+  align-items: center;
+}
+
+.category-title i {
+  font-size: 18px;
+  margin-right: 8px;
+}
+
+.category-courses {
+  padding-left: 5px;
+}
+
+.course-link {
+  color: var(--cdmi-gray) !important;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  border-radius: 4px;
+  margin-bottom: 4px;
+  padding: 8px 0;
+  display: block;
+  text-decoration: none;
+}
+
+.course-link:hover {
+  color: var(--cdmi-primary) !important;
+  background: var(--cdmi-light);
+  padding-left: 10px !important;
+}
+
+.course-link i {
+  color: var(--cdmi-primary);
+  font-size: 12px;
+  transition: transform 0.3s ease;
+}
+
+.course-link:hover i {
+  transform: translateX(3px);
+}
+
+/* ===== REGULAR DROPDOWNS ===== */
+.main-navbar .dropdown-menu {
+  border: none !important;
+  border-radius: 8px !important;
+  box-shadow: var(--cdmi-shadow) !important;
+  padding: 10px 0 !important;
+  min-width: 220px;
+}
+
+.main-navbar .dropdown-item {
+  padding: 12px 20px !important;
+  color: var(--cdmi-dark);
+  font-size: 14px;
+  transition: all 0.3s ease;
+  border-left: 3px solid transparent;
+  display: flex;
+  align-items: center;
+}
+
+.main-navbar .dropdown-item:hover {
+  background: var(--cdmi-light) !important;
+  color: var(--cdmi-primary) !important;
+  border-left-color: var(--cdmi-primary);
+  padding-left: 25px !important;
+}
+
+.main-navbar .dropdown-item i {
+  margin-right: 12px;
+  width: 20px;
+  color: var(--cdmi-primary);
+  font-size: 16px;
+}
+
+.main-navbar .dropdown-divider {
+  margin: 8px 20px;
+  border-top: 1px solid var(--cdmi-border);
+}
+
+/* ===== MOBILE TOGGLE ===== */
+.main-navbar .navbar-toggler {
+  border: none !important;
+  padding: 0.5rem;
+}
+
+.main-navbar .navbar-toggler:focus {
+  box-shadow: none !important;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 991.98px) {
+  .top-info-bar .d-flex {
+    flex-direction: column;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  
+  .top-info-bar .me-4 {
+    margin-right: 0 !important;
+    margin-bottom: 8px;
+  }
+  
+  .city-selector {
+    margin-right: 0 !important;
+  }
+  
+  .social-icons {
+    justify-content: center;
+  }
+  
+  .main-navbar .navbar-collapse {
+    background: var(--cdmi-white);
+    border-radius: 0 0 10px 10px;
+    box-shadow: var(--cdmi-shadow-lg);
+    padding: 20px;
+    margin-top: 10px;
+  }
+  
+  .main-navbar .navbar-nav {
+    flex-direction: column;
+    gap: 0;
+  }
+  
+  .main-navbar .nav-link {
+    padding: 15px 20px !important;
+    border-bottom: 1px solid var(--cdmi-border);
+    text-align: left;
+  }
+  
+  .main-navbar .nav-link.active::after {
+    display: none;
+  }
+  
+  /* MOBILE MEGA MENU */
+  .cdmi-mega-menu .dropdown-menu {
+    position: static !important;
+    transform: none !important;
+    width: 100% !important;
+    left: 0 !important;
+    margin: 10px 0 !important;
+    box-shadow: none !important;
+    border: 1px solid var(--cdmi-border) !important;
+    border-radius: 8px !important;
+    padding: 20px !important;
+  }
+  
+  .courses-mega-menu .row {
+    flex-direction: column;
+  }
+  
+  .col-lg-3 {
+    flex: 0 0 100%;
+    max-width: 100%;
+    margin-bottom: 20px;
+  }
+  
+  .category-title {
+    margin-top: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .top-info-bar {
+    display: none;
+  }
+  
+  .main-navbar .navbar-brand img {
+    height: 45px;
+  }
+  
+  .main-navbar .navbar-brand {
+    font-size: 20px;
+  }
+  
+  .city-dropdown {
+    left: 50%;
+    transform: translateX(-50%);
+    width: 260px;
+  }
+}
+
+@media (max-width: 576px) {
+  .main-navbar .navbar-brand span {
+    display: none;
+  }
+  
+  .main-navbar .navbar-brand img {
+    height: 40px;
+  }
+  
+  .social-icons a {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* ===== HOVER EFFECTS ===== */
+.nav-item.dropdown:hover .dropdown-menu {
+  display: block !important;
+}
+
+@media (min-width: 992px) {
+  .nav-item.dropdown:hover .dropdown-menu {
+    display: block !important;
+    animation: fadeIn 0.3s ease;
+  }
+  
+  .nav-item.dropdown:hover .courses-mega-menu {
+    display: block !important;
+  }
+}
+
+/* ===== MOBILE DROPDOWN FIX ===== */
+@media (max-width: 991.98px) {
+  .dropdown-menu {
+    display: none;
+  }
+  
+  .dropdown-menu.show {
+    display: block !important;
+  }
+}
